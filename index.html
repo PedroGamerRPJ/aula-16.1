@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja das Estações BR</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <header>
+        <h1>Loja das estações BR</h1>
+        <div class="nav-buttons">
+            <a href="#" onclick="mostrarEstacao('verao')">verão</a>
+            <a href="#" onclick="mostrarEstacao('outono')">outono</a>
+            <a href="#" onclick="mostrarEstacao('inverno')">inverno</a>
+            <a href="#" onclick="mostrarEstacao('primavera')">primavera</a>
+        </div>
+        <div id="carrinho-btn" onclick="mostrarCarrinho()">🛒 Carrinho (<span id="carrinho-count">0</span>)</div>
+    </header>
+    <main>
+        <div id="verao" class="estacao">
+            <div class="produto">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJR0yO9Dc2JX7h3IqYrm5RaQ-PE6J1zZxjug&s" alt="">
+                <h2>Juliete para crias do RJ</h2>
+                <p>apenas por R$5.99</p>
+                <button onclick="adicionarAoCarrinho('Juliete para crias do RJ', 5.99)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                  <img src="https://static.poder360.com.br/2023/03/bolsonaro-orlando-eua-12mar2023-848x477.jpeg" alt="">
+                <h2>Bolsonaro pobre</h2>
+                <p>apenas por R$10.00</p>
+                <button onclick="adicionarAoCarrinho('Bolsonaro pobre', 10.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="https://www.robsonpiresxerife.com/wp-content/uploads/2014/08/20140825061528_cv_lulabebendo_gde.jpg" alt="">
+                <h2>Lula tomando uma</h2>
+                <p>apenas por R$10.00</p>
+                <button onclick="adicionarAoCarrinho('Lula tomando uma', 10.00)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+        <div id="outono" class="estacao" style="display: none;">
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/Jy9Spf5Wdh1r.png" alt="Frutas Típicas de Outono">
+                <h2>Cesta de Frutas de Outono</h2>
+                <p>apenas por R$25.00</p>
+                <button onclick="adicionarAoCarrinho('Cesta de Frutas de Outono', 25.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/td4b2qiEkGqn.jpeg" alt="Legumes e Verduras de Outono">
+                <h2>Kit Horta de Outono</h2>
+                <p>apenas por R$35.00</p>
+                <button onclick="adicionarAoCarrinho('Kit Horta de Outono', 35.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/yDasiW564MKM.png" alt="Ingredientes do Outono">
+                <h2>Temperos da Estação</h2>
+                <p>apenas por R$15.00</p>
+                <button onclick="adicionarAoCarrinho('Temperos da Estação', 15.00)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+        <div id="inverno" class="estacao" style="display: none;">
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/4r9shbPZhvk7.jpg" alt="Sopa de Abóbora">
+                <h2>Sopa Cremosa de Abóbora</h2>
+                <p>apenas por R$20.00</p>
+                <button onclick="adicionarAoCarrinho('Sopa Cremosa de Abóbora', 20.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/eS2BfS7S6GdA.jpg" alt="Caldo Verde">
+                <h2>Caldo Verde Tradicional</h2>
+                <p>apenas por R$22.00</p>
+                <button onclick="adicionarAoCarrinho('Caldo Verde Tradicional', 22.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/XdCkhvMcsOkI.jpg" alt="Feijoada">
+                <h2>Feijoada Completa</h2>
+                <p>apenas por R$30.00</p>
+                <button onclick="adicionarAoCarrinho('Feijoada Completa', 30.00)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+        <div id="primavera" class="estacao" style="display: none;">
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/op0Szixys2u3.webp" alt="Colar Flor com Gemas Brasileiras">
+                <h2>Colar Flor de Primavera</h2>
+                <p>apenas por R$120.00</p>
+                <button onclick="adicionarAoCarrinho('Colar Flor de Primavera', 120.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/53iWJT4rTfA8.webp" alt="Pulseira Flor e Gemas Preciosas">
+                <h2>Pulseira Flores do Campo</h2>
+                <p>apenas por R$95.00</p>
+                <button onclick="adicionarAoCarrinho('Pulseira Flores do Campo', 95.00)">Adicionar ao Carrinho</button>
+            </div>
+            <div class="produto">
+                <img src="/home/ubuntu/upload/search_images/MgVUsj9xhdc2.jpg" alt="Joalheria Têxtil Primavera">
+                <h2>Brincos Primavera Artesanais</h2>
+                <p>apenas por R$60.00</p>
+                <button onclick="adicionarAoCarrinho('Brincos Primavera Artesanais', 60.00)">Adicionar ao Carrinho</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+    <!-- Carrinho de Compras -->
+    <div id="carrinho" style="display: none;">
+        <h2>Carrinho de Compras</h2>
+        <div id="carrinho-items"></div>
+        <div id="carrinho-total">Total: R$ 0.00</div>
+        <div class="carrinho-opcoes">
+            <button onclick="pagar()">💳 Pagar</button>
+            <button onclick="roubar()">🔓 Roubar</button>
+            <button onclick="voltarLoja()">← Voltar à Loja</button>
+        </div>
+    </div>
+
+    <!-- Tela de Pagamento -->
+    <div id="pagamento" style="display: none;">
+        <h2>Escolha a forma de pagamento</h2>
+        <button onclick="pagarPix()">PIX</button>
+        <button onclick="pagarCartao()">Cartão de Crédito/Débito</button>
+        <button onclick="voltarCarrinho()">← Voltar</button>
+    </div>
+
+    <!-- Tela PIX -->
+    <div id="pix" style="display: none;">
+        <h2>Pagamento via PIX</h2>
+        <p>Escaneie o QR Code ou copie a chave PIX:</p>
+        <div id="qr-code">📱 [QR CODE AQUI]</div>
+        <p>Chave PIX: loja.estacoes@pix.com.br</p>
+        <button onclick="voltarPagamento()">← Voltar</button>
+    </div>
+
+    <!-- Tela Cartão -->
+    <div id="cartao" style="display: none;">
+        <h2>Pagamento com Cartão</h2>
+        <form>
+            <input type="text" placeholder="Número do Cartão" required>
+            <input type="text" placeholder="Nome no Cartão" required>
+            <input type="text" placeholder="MM/AA" required>
+            <input type="text" placeholder="CVV" required>
+            <button type="submit">Finalizar Pagamento</button>
+        </form>
+        <button onclick="voltarPagamento()">← Voltar</button>
+    </div>
+
+    <!-- Mini-game Labirinto -->
+    <div id="labirinto" style="display: none;">
+        <h2>Conecte os cabos para roubar!</h2>
+        <p>Tempo restante: <span id="tempo">60</span>s</p>
+        <canvas id="labirinto-canvas" width="400" height="400"></canvas>
+        <div id="labirinto-controles">
+            <button onclick="moverJogador('up')">↑</button>
+            <button onclick="moverJogador('down')">↓</button>
+            <button onclick="moverJogador('left')">←</button>
+            <button onclick="moverJogador('right')">→</button>
+        </div>
+    </div>
+
+    <!-- Tela de Vitória -->
+    <div id="vitoria" style="display: none;">
+        <h2>🎉 Parabéns! Você conseguiu roubar!</h2>
+        <p>Seus produtos foram "adquiridos" com sucesso!</p>
+        <button onclick="voltarMenu()">← Voltar ao Menu</button>
+    </div>
+
+    <script>
+        let carrinho = [];
+        let total = 0;
+        let tempoRestante = 60;
+        let jogoAtivo = false;
+        let posicaoJogador = {x: 0, y: 0};
+        let labirinto = [
+            [1,1,1,1,1,1,1,1,1,1],
+            [1,0,0,0,1,0,0,0,0,1],
+            [1,0,1,0,1,0,1,1,0,1],
+            [1,0,1,0,0,0,0,1,0,1],
+            [1,0,1,1,1,1,0,1,0,1],
+            [1,0,0,0,0,0,0,1,0,1],
+            [1,1,1,0,1,1,1,1,0,1],
+            [1,0,0,0,0,0,0,0,0,1],
+            [1,0,1,1,1,1,1,1,2,1],
+            [1,1,1,1,1,1,1,1,1,1]
+        ];
+
+        function mostrarEstacao(estacao) {
+            document.querySelectorAll('.estacao').forEach(e => e.style.display = 'none');
+            document.getElementById(estacao).style.display = 'flex';
+            document.getElementById('carrinho').style.display = 'none';
+            document.getElementById('pagamento').style.display = 'none';
+            document.getElementById('pix').style.display = 'none';
+            document.getElementById('cartao').style.display = 'none';
+            document.getElementById('labirinto').style.display = 'none';
+            document.getElementById('vitoria').style.display = 'none';
+        }
+
+        function adicionarAoCarrinho(nome, preco) {
+            carrinho.push({nome: nome, preco: preco});
+            total += preco;
+            atualizarCarrinho();
+            alert(nome + ' adicionado ao carrinho!');
+        }
+
+        function atualizarCarrinho() {
+            document.getElementById('carrinho-count').textContent = carrinho.length;
+            let itemsHtml = '';
+            carrinho.forEach((item, index) => {
+                itemsHtml += `<div class="carrinho-item">
+                    ${item.nome} - R$ ${item.preco.toFixed(2)}
+                    <button onclick="removerDoCarrinho(${index})">Remover</button>
+                </div>`;
+            });
+            document.getElementById('carrinho-items').innerHTML = itemsHtml;
+            document.getElementById('carrinho-total').textContent = `Total: R$ ${total.toFixed(2)}`;
+        }
+
+        function removerDoCarrinho(index) {
+            total -= carrinho[index].preco;
+            carrinho.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        function mostrarCarrinho() {
+            document.querySelectorAll('.estacao').forEach(e => e.style.display = 'none');
+            document.getElementById('carrinho').style.display = 'block';
+            document.getElementById('pagamento').style.display = 'none';
+            document.getElementById('pix').style.display = 'none';
+            document.getElementById('cartao').style.display = 'none';
+            document.getElementById('labirinto').style.display = 'none';
+            document.getElementById('vitoria').style.display = 'none';
+        }
+
+        function pagar() {
+            document.getElementById('carrinho').style.display = 'none';
+            document.getElementById('pagamento').style.display = 'block';
+        }
+
+        function pagarPix() {
+            document.getElementById('pagamento').style.display = 'none';
+            document.getElementById('pix').style.display = 'block';
+        }
+
+        function pagarCartao() {
+            document.getElementById('pagamento').style.display = 'none';
+            document.getElementById('cartao').style.display = 'block';
+        }
+
+        function roubar() {
+            document.getElementById('carrinho').style.display = 'none';
+            document.getElementById('labirinto').style.display = 'block';
+            iniciarJogo();
+        }
+
+        function voltarLoja() {
+            mostrarEstacao('verao');
+        }
+
+        function voltarCarrinho() {
+            mostrarCarrinho();
+        }
+
+        function voltarPagamento() {
+            pagar();
+        }
+
+        function voltarMenu() {
+            carrinho = [];
+            total = 0;
+            atualizarCarrinho();
+            mostrarEstacao('verao');
+        }
+
+        function iniciarJogo() {
+            jogoAtivo = true;
+            tempoRestante = 60;
+            posicaoJogador = {x: 1, y: 1};
+            desenharLabirinto();
+            
+            let timer = setInterval(() => {
+                tempoRestante--;
+                document.getElementById('tempo').textContent = tempoRestante;
+                
+                if (tempoRestante <= 0) {
+                    clearInterval(timer);
+                    jogoAtivo = false;
+                    alert('Tempo esgotado! Voltando ao menu...');
+                    voltarMenu();
+                }
+            }, 1000);
+        }
+
+        function desenharLabirinto() {
+            let canvas = document.getElementById('labirinto-canvas');
+            let ctx = canvas.getContext('2d');
+            let tamanhoBloco = 40;
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            for (let y = 0; y < labirinto.length; y++) {
+                for (let x = 0; x < labirinto[y].length; x++) {
+                    if (labirinto[y][x] === 1) {
+                        ctx.fillStyle = '#333';
+                        ctx.fillRect(x * tamanhoBloco, y * tamanhoBloco, tamanhoBloco, tamanhoBloco);
+                    } else if (labirinto[y][x] === 2) {
+                        ctx.fillStyle = '#00ff00';
+                        ctx.fillRect(x * tamanhoBloco, y * tamanhoBloco, tamanhoBloco, tamanhoBloco);
+                    }
+                }
+            }
+            
+            // Desenhar jogador
+            ctx.fillStyle = '#ff0000';
+            ctx.fillRect(posicaoJogador.x * tamanhoBloco + 5, posicaoJogador.y * tamanhoBloco + 5, tamanhoBloco - 10, tamanhoBloco - 10);
+        }
+
+        function moverJogador(direcao) {
+            if (!jogoAtivo) return;
+            
+            let novaX = posicaoJogador.x;
+            let novaY = posicaoJogador.y;
+            
+            switch(direcao) {
+                case 'up': novaY--; break;
+                case 'down': novaY++; break;
+                case 'left': novaX--; break;
+                case 'right': novaX++; break;
+            }
+            
+            if (labirinto[novaY] && labirinto[novaY][novaX] !== 1) {
+                posicaoJogador.x = novaX;
+                posicaoJogador.y = novaY;
+                
+                if (labirinto[novaY][novaX] === 2) {
+                    jogoAtivo = false;
+                    document.getElementById('labirinto').style.display = 'none';
+                    document.getElementById('vitoria').style.display = 'block';
+                }
+                
+                desenharLabirinto();
+            }
+        }
+
+        // Controles do teclado
+        document.addEventListener('keydown', function(e) {
+            if (!jogoAtivo) return;
+            
+            switch(e.key) {
+                case 'ArrowUp': moverJogador('up'); break;
+                case 'ArrowDown': moverJogador('down'); break;
+                case 'ArrowLeft': moverJogador('left'); break;
+                case 'ArrowRight': moverJogador('right'); break;
+            }
+        });
+    </script>
+
